@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Acessibilidade Digital — Aprenda com Inclusão</title>
+  <meta name="description" content="Plataforma educacional sobre acessibilidade digital. Aprenda boas práticas de desenvolvimento inclusivo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* === RESET & BASE === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --col-ink: #1a1a1a;
+      --col-ink-2: #3d3d3d;
+      --col-ink-3: #6b6b6b;
+      --col-surface: #fafaf8;
+      --col-surface-2: #f0efe9;
+      --col-surface-3: #e4e3db;
+      --col-accent: #1d4a8f;
+      --col-accent-hover: #163a72;
+      --col-accent-light: #dce8f9;
+      --col-accent-text: #0d2d5e;
+      --col-green: #1a6b3a;
+      --col-green-bg: #d4eddc;
+      --col-amber: #7a4a00;
+      --col-amber-bg: #fcefd5;
+      --col-red: #7a1a1a;
+      --col-red-bg: #fde8e8;
+      --col-border: #cccac1;
+      --col-focus: #1d4a8f;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --max-w: 1100px;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--col-surface);
+      color: var(--col-ink);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* === SKIP LINK === */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--col-accent);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* === FOCUS STYLES (visível e consistente) === */
+    :focus-visible {
+      outline: 3px solid var(--col-focus);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--col-focus);
+      outline-offset: 3px;
+    }
+
+    /* === HEADER & NAV === */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--col-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .site-logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--col-accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .site-logo span { color: var(--col-ink-2); font-style: italic; }
+
+    /* Menu hamburger mobile */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1.5px solid var(--col-border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.65rem;
+      cursor: pointer;
+      color: var(--col-ink);
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-toggle svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* Nav principal */
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+    }
+    .site-nav a {
+      display: block;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--col-ink-2);
+      font-size: 0.925rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .site-nav a:hover, .site-nav a[aria-current="page"] {
+      background: var(--col-accent-light);
+      color: var(--col-accent-text);
+    }
+    .site-nav a[aria-current="page"] { font-weight: 600; }
+
+    /* Dropdown */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-dropdown > a svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .nav-dropdown > a[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--col-border);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      min-width: 200px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      list-style: none;
+      z-index: 200;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-menu li a {
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      display: block;
+      color: var(--col-ink-2);
+      font-size: 0.9rem;
+    }
+    .dropdown-menu li a:hover { background: var(--col-surface-2); color: var(--col-ink); }
+
+    /* === HERO === */
+    .hero {
+      background: linear-gradient(160deg, var(--col-accent) 0%, #2d5fa8 100%);
+      color: #fff;
+      padding: 5rem 1.5rem 4rem;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #fff; color: var(--col-accent-text); border-color: #fff; }
+    .btn-primary:hover { background: var(--col-accent-light); border-color: var(--col-accent-light); }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+    .btn-accent { background: var(--col-accent); color: #fff; border-color: var(--col-accent); }
+    .btn-accent:hover { background: var(--col-accent-hover); border-color: var(--col-accent-hover); }
+
+    /* Hero image area */
+    .hero-visual {
+      background: rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .hero-visual svg { width: 100%; max-width: 340px; height: auto; }
+    .hero-visual figcaption {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    /* === MAIN LAYOUT === */
+    .main-wrapper {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* === FEATURES === */
+    .features-section { padding: 4rem 0; }
+    .section-header { margin-bottom: 2.5rem; }
+    .section-tag {
+      display: inline-block;
+      background: var(--col-accent-light);
+      color: var(--col-accent-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--col-ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .section-desc { color: var(--col-ink-3); font-size: 1rem; max-width: 60ch; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--col-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--col-accent-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .feature-icon svg { width: 24px; height: 24px; color: var(--col-accent); }
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--col-ink);
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p { font-size: 0.9rem; color: var(--col-ink-3); line-height: 1.6; }
+
+    /* === IMAGENS / GALERIA === */
+    .gallery-section { padding: 3.5rem 0; background: var(--col-surface-2); margin: 0 -1.5rem; padding: 3.5rem 1.5rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .gallery-item { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--col-border); background: #fff; }
+    .gallery-item figure { display: block; }
+    .gallery-item .img-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--col-ink-3);
+      background: var(--col-surface-3);
+    }
+    .gallery-item .img-placeholder svg { width: 48px; height: 48px; opacity: 0.4; }
+    .gallery-item figcaption {
+      padding: 0.85rem 1rem;
+      font-size: 0.875rem;
+      color: var(--col-ink-2);
+      border-top: 1px solid var(--col-border);
+    }
+
+    /* === FORMULÁRIO === */
+    .form-section { padding: 4rem 0; }
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--col-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 680px;
+    }
+    .form-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--col-ink);
+      margin-bottom: 0.4rem;
+    }
+    .form-card .form-desc { color: var(--col-ink-3); font-size: 0.9rem; margin-bottom: 2rem; }
+
+    fieldset {
+      border: 1px solid var(--col-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    legend {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--col-ink);
+      padding: 0 0.5rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--col-ink-2);
+      margin-bottom: 0.35rem;
+    }
+    .label-required::after {
+      content: ' *';
+      color: var(--col-red);
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--col-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--col-ink);
+      background: #fff;
+      transition: border-color 0.15s;
+      line-height: 1.5;
+    }
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      border-color: var(--col-accent);
+      outline: 3px solid var(--col-accent-light);
+      outline-offset: 1px;
+    }
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"] {
+      border-color: #b91c1c;
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    .hint-text { font-size: 0.8rem; color: var(--col-ink-3); margin-top: 0.3rem; }
+    .error-msg {
+      font-size: 0.82rem;
+      color: var(--col-red);
+      font-weight: 600;
+      margin-top: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .error-msg svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Radio / Checkbox group */
+    .radio-group, .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .radio-option, .check-option {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--col-ink-2);
+    }
+    input[type="radio"], input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--col-accent);
+      cursor: pointer;
+    }
+
+    /* Select custom */
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75rem center; padding-right: 2.5rem; }
+
+    .form-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+
+    /* Alert / Status */
+    .alert {
+      display: none;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .alert.show { display: flex; }
+    .alert-success { background: var(--col-green-bg); color: var(--col-green); border: 1px solid #a7d7b8; }
+    .alert-error { background: var(--col-red-bg); color: var(--col-red); border: 1px solid #f7a8a8; }
+    .alert svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .alert-body strong { display: block; margin-bottom: 0.2rem; }
+
+    /* === FOOTER === */
+    .site-footer {
+      background: var(--col-ink);
+      color: rgba(255,255,255,0.75);
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 4rem;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand .site-logo { color: #fff; display: inline-block; margin-bottom: 0.75rem; }
+    .footer-brand p { font-size: 0.875rem; line-height: 1.6; }
+    .footer-col h3 { color: #fff; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.85rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .footer-col a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.875rem; transition: color 0.15s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-col a:focus-visible { outline-color: #fff; }
+    .footer-bottom {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* === BADGE DE ACESSIBILIDADE === */
+    .a11y-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .a11y-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--col-green-bg);
+      color: var(--col-green);
+      border: 1px solid #a7d7b8;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+    }
+    .a11y-badge svg { width: 14px; height: 14px; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .site-nav {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--col-border);
+        padding: 1rem 1.5rem;
+        display: none;
+      }
+      .site-nav.open { display: block; }
+      .site-nav ul { flex-direction: column; gap: 0.15rem; }
+      .dropdown-menu { position: static; box-shadow: none; border: none; padding-left: 1rem; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .form-card { padding: 1.5rem; }
+    }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SKIP NAVIGATION (acessibilidade teclado) -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#contact-form" class="skip-link">Pular para o formulário de contato</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="site-logo" aria-label="Página inicial — AcessDev">
+        Acess<span>Dev</span>
+      </a>
+
+      <!-- Botão hamburger (mobile) -->
+      <button
+        class="nav-toggle"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+        aria-label="Abrir menu de navegação"
+        id="nav-toggle-btn"
+      >
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        Menu
+      </button>
+
+      <!-- Navegação principal -->
+      <nav class="site-nav" id="primary-navigation" aria-label="Navegação principal">
+        <ul role="list">
+          <li><a href="#" aria-current="page">Início</a></li>
+          <li><a href="#features">Recursos</a></li>
+
+          <!-- Item com dropdown -->
+          <li class="nav-dropdown">
+            <a
+              href="#"
+              id="dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="dropdown-menu"
+            >
+              Aprender
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+            <ul class="dropdown-menu" id="dropdown-menu" role="menu" aria-labelledby="dropdown-trigger">
+              <li role="none"><a href="#" role="menuitem">Guia WCAG 2.2</a></li>
+              <li role="none"><a href="#" role="menuitem">Componentes acessíveis</a></li>
+              <li role="none"><a href="#" role="menuitem">Testes de acessibilidade</a></li>
+              <li role="none"><a href="#" role="menuitem">Leitores de tela</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#gallery">Galeria</a></li>
+          <li><a href="#contact-form">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Acessibilidade Digital
+          </p>
+          <h1 id="hero-heading">
+            Web inclusiva para<br />
+            <em>todas as pessoas</em>
+          </h1>
+          <p class="hero-desc">
+            Aprenda a construir interfaces digitais que respeitam e incluem todos os usuários,
+            independentemente de suas habilidades ou tecnologias assistivas.
+          </p>
+          <div class="hero-actions">
+            <a href="#features" class="btn btn-primary">
+              Explorar recursos
+            </a>
+            <a href="#contact-form" class="btn btn-ghost">
+              Fale conosco
+            </a>
+          </div>
+
+          <div class="a11y-badges" aria-label="Certificações de acessibilidade">
+            <span class="a11y-badge">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              WCAG 2.2 AA
+            </span>
+            <span class="a11y-badge">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Lighthouse ≥ 90
+            </span>
+            <span class="a11y-badge">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              HTML Semântico
+            </span>
+          </div>
+        </div>
+
+        <!-- Imagem Hero com alt text completo -->
+        <figure class="hero-visual" aria-labelledby="hero-fig-caption">
+          <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
+            <title id="hero-svg-title">Diagrama de acessibilidade</title>
+            <desc id="hero-svg-desc">Ilustração mostrando uma pessoa usando computador com elementos de interface acessíveis: texto com bom contraste, ícones de teclado e leitor de tela ao redor</desc>
+            <!-- Monitor -->
+            <rect x="80" y="30" width="180" height="120" rx="10" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+            <rect x="90" y="40" width="160" height="100" rx="5" fill="rgba(255,255,255,0.1)"/>
+            <!-- Linhas de "código" -->
+            <rect x="100" y="55" width="60" height="8" rx="3" fill="rgba(255,255,255,0.6)"/>
+            <rect x="100" y="70" width="100" height="6" rx="3" fill="rgba(255,255,255,0.35)"/>
+            <rect x="100" y="82" width="80" height="6" rx="3" fill="rgba(255,255,255,0.35)"/>
+            <rect x="100" y="94" width="90" height="6" rx="3" fill="rgba(255,255,255,0.35)"/>
+            <rect x="100" y="106" width="50" height="6" rx="3" fill="rgba(255,255,255,0.35)"/>
+            <rect x="155" y="106" width="30" height="6" rx="3" fill="rgba(255,255,255,0.55)"/>
+            <!-- Perna do monitor -->
+            <rect x="155" y="150" width="30" height="20" rx="3" fill="rgba(255,255,255,0.2)"/>
+            <rect x="135" y="168" width="70" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+            <!-- Ícone teclado esq -->
+            <rect x="20" y="90" width="45" height="32" rx="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <rect x="27" y="97" width="8" height="6" rx="2" fill="rgba(255,255,255,0.5)"/>
+            <rect x="38" y="97" width="8" height="6" rx="2" fill="rgba(255,255,255,0.5)"/>
+            <rect x="49" y="97" width="8" height="6" rx="2" fill="rgba(255,255,255,0.5)"/>
+            <rect x="27" y="108" width="30" height="6" rx="2" fill="rgba(255,255,255,0.35)"/>
+            <!-- Ícone acessibilidade dir -->
+            <circle cx="295" cy="100" r="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <circle cx="295" cy="88" r="6" fill="rgba(255,255,255,0.7)"/>
+            <line x1="295" y1="96" x2="295" y2="116" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="283" y1="102" x2="307" y2="102" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="295" y1="116" x2="285" y2="128" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="295" y1="116" x2="305" y2="128" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Checkmarks -->
+            <circle cx="60" cy="180" r="16" fill="rgba(255,255,255,0.15)"/>
+            <polyline points="53,180 59,186 68,173" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="100" cy="210" r="16" fill="rgba(255,255,255,0.15)"/>
+            <polyline points="93,210 99,216 108,203" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="240" cy="195" r="16" fill="rgba(255,255,255,0.15)"/>
+            <polyline points="233,195 239,201 248,188" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="285" cy="210" r="16" fill="rgba(255,255,255,0.15)"/>
+            <polyline points="278,210 284,216 293,203" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <figcaption id="hero-fig-caption">
+            Interface acessível com suporte a teclado, leitor de tela e alto contraste
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features" aria-labelledby="features-heading">
+      <div class="main-wrapper">
+        <header class="section-header">
+          <span class="section-tag">Recursos</span>
+          <h2 class="section-title" id="features-heading">Princípios de acessibilidade que aplicamos</h2>
+          <p class="section-desc">Cada componente desta página foi criado seguindo as diretrizes WCAG 2.2 nível AA.</p>
+        </header>
+
+        <div class="features-grid" role="list">
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Navegação por teclado</h3>
+            <p>Todos os elementos interativos são acessíveis via teclado. O foco segue uma ordem lógica e visível, com indicadores de foco bem contrastados.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3>Contraste WCAG AA</h3>
+            <p>Todos os textos respeitam a proporção mínima de contraste de 4,5:1 para texto normal e 3:1 para texto grande, conforme exigido pelo nível AA da WCAG 2.2.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <h3>Estrutura semântica</h3>
+            <p>Uso correto de elementos HTML5 semânticos: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code> e <code>&lt;footer&gt;</code>.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Textos alternativos</h3>
+            <p>Imagens informativas possuem atributo <code>alt</code> descritivo. Imagens decorativas têm <code>alt=""</code> e <code>aria-hidden="true"</code> para serem ignoradas por leitores de tela.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Formulários acessíveis</h3>
+            <p>Campos com <code>&lt;label&gt;</code> associado, mensagens de erro via <code>aria-describedby</code>, campos obrigatórios marcados com <code>aria-required</code> e validação com feedback claro.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>ARIA roles e landmarks</h3>
+            <p>Uso de atributos ARIA para complementar a semântica HTML: <code>role</code>, <code>aria-label</code>, <code>aria-expanded</code>, <code>aria-live</code> e <code>aria-describedby</code>.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA COM IMAGENS E ALT TEXTS -->
+    <section id="gallery" aria-labelledby="gallery-heading">
+      <div class="main-wrapper">
+        <div class="gallery-section">
+          <header class="section-header">
+            <span class="section-tag">Galeria</span>
+            <h2 class="section-title" id="gallery-heading">Exemplos visuais de interfaces acessíveis</h2>
+            <p class="section-desc">Cada imagem abaixo possui texto alternativo descritivo que comunica o conteúdo a usuários de leitores de tela.</p>
+          </header>
+
+          <div class="gallery-grid">
+
+            <article class="gallery-item">
+              <figure>
+                <div class="img-placeholder" role="img" aria-label="Captura de tela mostrando um formulário de login acessível com campos de e-mail e senha devidamente rotulados, mensagens de erro visíveis e botão de envio com contraste adequado">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <figcaption>
+                  <strong>Formulário de login acessível</strong> — campos com labels visíveis, mensagens de erro e contraste AA
+                </figcaption>
+              </figure>
+            </article>
+
+            <article class="gallery-item">
+              <figure>
+                <div class="img-placeholder" role="img" aria-label="Demonstração de navegação por teclado em menu dropdown, com indicador de foco claramente visível em azul ao redor do item ativo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <figcaption>
+                  <strong>Indicador de foco por teclado</strong> — contorno azul 3px indicando o elemento focado ativamente
+                </figcaption>
+              </figure>
+            </article>
+
+            <article class="gallery-item">
+              <figure>
+                <div class="img-placeholder" role="img" aria-label="Comparação de paletas de cores mostrando texto escuro sobre fundo claro com razão de contraste 7:1, aprovado como nível AAA da WCAG">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <figcaption>
+                  <strong>Análise de contraste de cores</strong> — razão 7:1, aprovado WCAG AAA para texto normal
+                </figcaption>
+              </figure>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO ACESSÍVEL -->
+    <section class="form-section" id="contact-form" aria-labelledby="form-heading">
+      <div class="main-wrapper">
+        <div class="form-card">
+          <h2 id="form-heading">Formulário de contato</h2>
+          <p class="form-desc" id="form-desc">
+            Campos marcados com <abbr title="obrigatório">*</abbr> são obrigatórios. 
+            Mensagens de erro serão anunciadas automaticamente por leitores de tela.
+          </p>
+
+          <!-- Alert de sucesso (aria-live) -->
+          <div
+            class="alert alert-success"
+            id="success-alert"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="alert-body">
+              <strong>Mensagem enviada com sucesso!</strong>
+              Agradecemos seu contato. Responderemos em até 48 horas.
+            </div>
+          </div>
+
+          <!-- Alert de erro geral -->
+          <div
+            class="alert alert-error"
+            id="error-alert"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div class="alert-body">
+              <strong>Por favor, corrija os erros abaixo</strong>
+              Verifique os campos marcados e tente novamente.
+            </div>
+          </div>
+
+          <form
+            id="contact-form-el"
+            novalidate
+            aria-describedby="form-desc"
+            aria-labelledby="form-heading"
+          >
+
+            <!-- Fieldset: Dados pessoais -->
+            <fieldset>
+              <legend>Dados pessoais</legend>
+
+              <div class="form-group">
+                <label for="full-name" class="label-required">Nome completo</label>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="full-name"
+                  autocomplete="name"
+                  aria-required="true"
+                  aria-describedby="name-error"
+                  placeholder="Ex.: Maria da Silva"
+                />
+                <span class="error-msg" id="name-error" role="alert" aria-live="polite" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Por favor, informe seu nome completo.
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="label-required">Endereço de e-mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  aria-required="true"
+                  aria-describedby="email-error email-hint"
+                  placeholder="exemplo@email.com"
+                />
+                <span class="hint-text" id="email-hint">Usaremos este e-mail apenas para responder sua mensagem.</span>
+                <span class="error-msg" id="email-error" role="alert" aria-live="polite" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Por favor, informe um e-mail válido (ex.: nome@dominio.com).
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Telefone <span style="font-weight:400;color:var(--col-ink-3)">(opcional)</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  aria-describedby="phone-hint"
+                  placeholder="(00) 00000-0000"
+                />
+                <span class="hint-text" id="phone-hint">Formato: DDD + número. Ex.: (35) 99999-0000</span>
+              </div>
+            </fieldset>
+
+            <!-- Fieldset: Assunto -->
+            <fieldset>
+              <legend>Assunto da mensagem</legend>
+
+              <div class="form-group">
+                <label for="subject" class="label-required">Categoria</label>
+                <select
+                  id="subject"
+                  name="subject"
+                  aria-required="true"
+                  aria-describedby="subject-error"
+                >
+                  <option value="">Selecione uma categoria...</option>
+                  <option value="duvida">Dúvida técnica sobre acessibilidade</option>
+                  <option value="auditoria">Solicitar auditoria de acessibilidade</option>
+                  <option value="treinamento">Treinamento para equipe</option>
+                  <option value="parceria">Proposta de parceria</option>
+                  <option value="outro">Outro assunto</option>
+                </select>
+                <span class="error-msg" id="subject-error" role="alert" aria-live="polite" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Por favor, selecione uma categoria.
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="label-required">Mensagem</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  aria-required="true"
+                  aria-describedby="message-error message-hint"
+                  placeholder="Descreva sua dúvida ou solicitação..."
+                ></textarea>
+                <span class="hint-text" id="message-hint">Mínimo de 20 caracteres. Seja específico para que possamos ajudá-lo melhor.</span>
+                <span class="error-msg" id="message-error" role="alert" aria-live="polite" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  A mensagem deve ter pelo menos 20 caracteres.
+                </span>
+              </div>
+            </fieldset>
+
+            <!-- Fieldset: Preferências -->
+            <fieldset>
+              <legend>Como prefere ser contatado?</legend>
+
+              <div class="form-group">
+                <div class="radio-group" role="group" aria-labelledby="contact-pref-label">
+                  <p id="contact-pref-label" style="font-size:0.9rem;font-weight:600;color:var(--col-ink-2);margin-bottom:0.25rem;">
+                    Meio de contato preferido
+                  </p>
+                  <label class="radio-option">
+                    <input type="radio" name="contact-pref" value="email" checked aria-describedby="contact-pref-label" />
+                    Por e-mail
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="contact-pref" value="phone" aria-describedby="contact-pref-label" />
+                    Por telefone
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="contact-pref" value="any" aria-describedby="contact-pref-label" />
+                    Qualquer um
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="check-group">
+                  <label class="check-option">
+                    <input
+                      type="checkbox"
+                      id="newsletter"
+                      name="newsletter"
+                      value="yes"
+                    />
+                    Desejo receber a newsletter mensal sobre acessibilidade digital
+                  </label>
+                  <label class="check-option">
+                    <input
+                      type="checkbox"
+                      id="terms"
+                      name="terms"
+                      value="yes"
+                      aria-required="true"
+                      aria-describedby="terms-error"
+                    />
+                    Li e aceito os <a href="#" style="color:var(--col-accent)">termos de privacidade</a> <abbr title="obrigatório" style="color:var(--col-red)">*</abbr>
+                  </label>
+                  <span class="error-msg" id="terms-error" role="alert" aria-live="polite" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Você precisa aceitar os termos para continuar.
+                  </span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-accent" id="submit-btn">
+                Enviar mensagem
+              </button>
+              <button type="reset" class="btn" style="border-color:var(--col-border);color:var(--col-ink-2)">
+                Limpar formulário
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="site-logo" aria-label="AcessDev — Página inicial">AcessDev</a>
+        <p>Plataforma educacional dedicada a tornar a web mais inclusiva, acessível e usável para todas as pessoas.</p>
+      </div>
+      <nav class="footer-col" aria-label="Links de recursos">
+        <h3>Recursos</h3>
+        <ul>
+          <li><a href="#">Guia WCAG 2.2</a></li>
+          <li><a href="#">Componentes</a></li>
+          <li><a href="#">Checklist</a></li>
+          <li><a href="#">Ferramentas</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Links institucionais">
+        <h3>Empresa</h3>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#contact-form">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AcessDev. Desenvolvido com foco em acessibilidade.</p>
+      <p>
+        <a href="#" style="color:rgba(255,255,255,0.65);text-decoration:none;margin-right:1rem">Política de privacidade</a>
+        <a href="#" style="color:rgba(255,255,255,0.65);text-decoration:none">Declaração de acessibilidade</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* === MENU HAMBURGER === */
+    const navToggle = document.getElementById('nav-toggle-btn');
+    const siteNav = document.getElementById('primary-navigation');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      siteNav.classList.toggle('open');
+    });
+
+    /* === DROPDOWN ACESSÍVEL POR TECLADO === */
+    const dropdownTrigger = document.getElementById('dropdown-trigger');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    const dropdownItems = dropdownMenu.querySelectorAll('a[role="menuitem"]');
+
+    function openDropdown() {
+      dropdownTrigger.setAttribute('aria-expanded', 'true');
+      dropdownMenu.classList.add('open');
+      dropdownItems[0]?.focus();
+    }
+    function closeDropdown() {
+      dropdownTrigger.setAttribute('aria-expanded', 'false');
+      dropdownMenu.classList.remove('open');
+    }
+
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isOpen = dropdownTrigger.getAttribute('aria-expanded') === 'true';
+      isOpen ? closeDropdown() : openDropdown();
+    });
+
+    // Teclas no trigger
+    dropdownTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDropdown();
+      }
+      if (e.key === 'Escape') closeDropdown();
+    });
+
+    // Teclas no menu
+    dropdownMenu.addEventListener('keydown', (e) => {
+      const items = [...dropdownItems];
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length]?.focus(); }
+      if (e.key === 'ArrowUp')   { e.preventDefault(); items[(idx - 1 + items.length) % items.length]?.focus(); }
+      if (e.key === 'Escape')    { closeDropdown(); dropdownTrigger.focus(); }
+      if (e.key === 'Tab')       { closeDropdown(); }
+      if (e.key === 'Home')      { e.preventDefault(); items[0]?.focus(); }
+      if (e.key === 'End')       { e.preventDefault(); items[items.length-1]?.focus(); }
+    });
+
+    // Fechar ao clicar fora
+    document.addEventListener('click', (e) => {
+      if (!dropdownTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) closeDropdown();
+    });
+
+    /* === VALIDAÇÃO DE FORMULÁRIO === */
+    const form = document.getElementById('contact-form-el');
+    const successAlert = document.getElementById('success-alert');
+    const errorAlert = document.getElementById('error-alert');
+
+    function showError(inputId, errorId) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      input.setAttribute('aria-invalid', 'true');
+      error.removeAttribute('hidden');
+    }
+    function clearError(inputId, errorId) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      input.setAttribute('aria-invalid', 'false');
+      error.setAttribute('hidden', '');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successAlert.classList.remove('show');
+      errorAlert.classList.remove('show');
+
+      let hasError = false;
+
+      const name = document.getElementById('full-name');
+      if (!name.value.trim() || name.value.trim().length < 3) {
+        showError('full-name', 'name-error'); hasError = true;
+      } else { clearError('full-name', 'name-error'); }
+
+      const email = document.getElementById('email');
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      if (!emailValid) {
+        showError('email', 'email-error'); hasError = true;
+      } else { clearError('email', 'email-error'); }
+
+      const subject = document.getElementById('subject');
+      if (!subject.value) {
+        showError('subject', 'subject-error'); hasError = true;
+      } else { clearError('subject', 'subject-error'); }
+
+      const message = document.getElementById('message');
+      if (message.value.trim().length < 20) {
+        showError('message', 'message-error'); hasError = true;
+      } else { clearError('message', 'message-error'); }
+
+      const terms = document.getElementById('terms');
+      if (!terms.checked) {
+        const termsError = document.getElementById('terms-error');
+        termsError.removeAttribute('hidden');
+        hasError = true;
+      } else {
+        document.getElementById('terms-error').setAttribute('hidden', '');
+      }
+
+      if (hasError) {
+        errorAlert.classList.add('show');
+        // Foca no primeiro campo com erro
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+      } else {
+        successAlert.classList.add('show');
+        form.reset();
+        successAlert.focus();
+      }
+    });
+
+    // Limpa erro ao digitar
+    form.querySelectorAll('input, select, textarea').forEach(field => {
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') {
+          const errorId = field.getAttribute('aria-describedby')?.split(' ').find(id => id.includes('error'));
+          if (errorId) clearError(field.id, errorId);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
